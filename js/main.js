@@ -106,6 +106,14 @@ function buttons() {
   }
 }
 
+/** The way down to the rest of the page, or null on screens without one. */
+function moreSpot() {
+  const { w, h, upright, oy } = layout;
+  if (state.screen !== "title" && state.screen !== "end") return null;
+  const y = upright ? h - 14 : oy + (state.screen === "title" ? 158 : 169);
+  return { x: Math.round(w / 2) - 70, y: y - 6, w: 140, h: 20, textY: y };
+}
+
 function putControls() {
   const css = layout.scale / devicePixelRatio;
   const place = (el, { x, y, w, h }) => {
@@ -129,6 +137,13 @@ function putControls() {
       return place(el, b);
     }),
   );
+  const more = moreSpot();
+  if (more) {
+    const el = document.createElement("a");
+    el.textContent = "More about the game";
+    el.href = "#more";
+    controls.append(place(el, more));
+  }
   if (state.screen === "show") {
     const el = document.createElement("button");
     el.textContent = "Go on";
@@ -328,14 +343,8 @@ const paint = {
     );
     if (upright) {
       pen.box(0, h - 82, w, 82, "K");
-      pen.text("FREE DEMO. NOTHING TO INSTALL.", mid, h - 13, "UI_DIM", {
-        align: "center",
-      });
     } else {
       pen.frame(ox + 16, oy + 118, 288, 52, "K", "UI_EDGE");
-      pen.text("FREE DEMO. NOTHING TO INSTALL.", ox + 160, oy + 158, "UI_DIM", {
-        align: "center",
-      });
     }
   },
 
@@ -450,7 +459,7 @@ const paint = {
       pen.text(line, mid, words + i * 9, "W", { align: "center" }),
     );
     const foot = "NO ADS. NO ACCOUNTS. FOR IPHONE.";
-    pen.text(foot, mid, upright ? h - 26 : oy + 160, "UI_DIM", {
+    pen.text(foot, mid, upright ? h - 31 : oy + 158, "UI_DIM", {
       align: "center",
     });
   },
@@ -459,6 +468,18 @@ const paint = {
 function draw() {
   paint[state.screen]();
   buttons().forEach((b) => pen.button(b));
+  const more = moreSpot();
+  if (more) {
+    const words =
+      state.screen === "title"
+        ? "FREE DEMO. MORE ABOUT THE GAME"
+        : "MORE ABOUT THE GAME";
+    const x = Math.round(layout.w / 2) - 4;
+    pen.text(words, x, more.textY, "UI_DIM", { align: "center" });
+    const arrow = x + Math.ceil(pen.textWidth(words) / 2) + 5;
+    for (let i = 0; i < 3; i++)
+      pen.box(arrow + i, more.textY + 1 + i, 5 - i * 2, 1, "GY");
+  }
   const s = soundSpot();
   pen.frame(s.x, s.y, 17, 15, "K", "UI_EDGE");
   // A speaker, with waves when it's on and a cross when it's off.
@@ -513,23 +534,67 @@ document.addEventListener("visibilitychange", () => {
   sound.hide(document.hidden);
 });
 
+/** A heading below the game, in the game's lettering. The words stay as text. */
+function pixelHeading(el) {
+  const words = el.textContent.trim().toUpperCase();
+  const lettering = document.createElement("canvas");
+  lettering.width = pen.textWidth(words, "big");
+  lettering.height = 7;
+  lettering.style.aspectRatio = `${lettering.width} / 7`;
+  lettering.style.width = `${lettering.width * 3}px`;
+  lettering.setAttribute("aria-hidden", "true");
+  const ctx = lettering.getContext("2d");
+  ctx.fillStyle = game.colors.GY;
+  [...words].forEach((ch, i) =>
+    game.fonts.big[ch].forEach((row, y) =>
+      [...row].forEach((dot, x) => {
+        if (dot === "X") ctx.fillRect(i * 6 + x, y, 1, 1);
+      }),
+    ),
+  );
+  const text = document.createElement("span");
+  text.className = "unseen";
+  text.textContent = el.textContent;
+  el.replaceChildren(lettering, text);
+}
+
 // The clock: fixed ticks, and a stall only ever catches up a quarter second.
 let last = performance.now();
 let owed = 0;
+let next;
 function frame(now) {
   owed += Math.min(0.25, Math.max(0, (now - last) / 1000));
   last = now;
   for (; owed >= TICK; owed -= TICK) tick();
   draw();
-  requestAnimationFrame(frame);
+  next = requestAnimationFrame(frame);
 }
 
 new ResizeObserver(resize).observe(box);
 resize();
 go("title");
 box.classList.add("ready");
-requestAnimationFrame(frame);
+for (const el of document.querySelectorAll("[data-pixels]")) pixelHeading(el);
+next = requestAnimationFrame(frame);
 
 // For the screenshots and tests in tools/: jump to any screen.
 if (["localhost", "127.0.0.1"].includes(location.hostname))
-  window.demo = { state, go, tick, setup };
+  window.demo = {
+    state,
+    go,
+    tick,
+    setup,
+    /** The link preview: the title's picture with no buttons. */
+    poster() {
+      cancelAnimationFrame(next);
+      controls.replaceChildren();
+      sceneBehind("gold", true);
+      const { w, oy, ox } = layout;
+      const mid = Math.round(w / 2);
+      pen.frame(ox + 60, oy + 1, 200, 32, "K", "UI_EDGE");
+      pen.headline("TWO FOR FIVE", mid, oy + 6, w - 40);
+      pen.text("GRILLED CHEESE ON SUMMER TOUR", mid, oy + 24, "W", {
+        align: "center",
+      });
+    },
+  };

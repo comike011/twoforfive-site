@@ -9,10 +9,47 @@ body {
   color: #f4f4f0;
 }
 
+body {
+  font:
+    17px/1.55 ui-monospace,
+    "SF Mono",
+    Menlo,
+    Consolas,
+    monospace;
+}
+
+a {
+  color: #ffecaa;
+}
+
 /* While the lot is open, a thumb on the griddle never scrolls the page. */
 body.playing {
   overflow: hidden;
   overscroll-behavior: none;
+}
+
+body.playing #more,
+body.playing footer {
+  display: none;
+}
+
+/* Only seen if the game is slow to load or can't. */
+#wait {
+  position: absolute;
+  max-width: 24em;
+  margin: 40vh 24px 0;
+  text-align: center;
+  animation: wait 1.5s steps(1);
+}
+
+@keyframes wait {
+  from {
+    visibility: hidden;
+  }
+}
+
+#game.ready #wait {
+  display: none;
 }
 
 #game {
@@ -74,4 +111,96 @@ canvas {
   margin: 0;
   overflow: hidden;
   clip-path: inset(50%);
+}
+
+/* Below the game */
+
+#more,
+footer {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 56px max(20px, env(safe-area-inset-right)) 0
+    max(20px, env(safe-area-inset-left));
+}
+
+#more h2 {
+  margin: 0 0 20px;
+  line-height: 0;
+}
+
+#more h2 canvas {
+  max-width: 100%;
+}
+
+#more p {
+  max-width: 62ch;
+  margin: 0 0 28px;
+}
+
+.shots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  margin-bottom: 32px;
+}
+
+figure {
+  margin: 0;
+}
+
+.shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 2px solid #544a78;
+}
+
+figcaption {
+  padding-top: 10px;
+}
+
+.buy {
+  display: inline-block;
+  margin-bottom: 20px;
+  padding: 14px 24px;
+  background: #f0c83c;
+  color: #0d0b14;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.buy:focus-visible {
+  outline: 3px solid #f4f4f0;
+  outline-offset: 3px;
+}
+
+#more .small,
+footer {
+  color: #a096c4;
+  font-size: 15px;
+}
+
+footer {
+  padding-bottom: 48px;
+}
+
+footer p {
+  max-width: 62ch;
+  margin: 0 0 14px;
+}
+
+footer a {
+  display: inline-block;
+  padding: 10px 18px 10px 0;
+}
+
+@media (max-width: 640px) {
+  .shots {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .buy {
+    display: block;
+    text-align: center;
+  }
 }

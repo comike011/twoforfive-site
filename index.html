@@ -12,6 +12,24 @@
       content="An 8-bit iPhone game about following a band on tour in an old white van, paying your way one grilled cheese at a time. Play one night free."
     />
     <meta name="theme-color" content="#0d0b14" />
+    <link rel="canonical" href="https://twoforfive.app/" />
+    <link rel="icon" href="favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://twoforfive.app/" />
+    <meta property="og:title" content="Two for Five" />
+    <meta
+      property="og:description"
+      content="Sell grilled cheese on the lot. Make doors. Play one night free."
+    />
+    <meta property="og:image" content="https://twoforfive.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="8-bit art: a line of happy customers behind a griddle full of grilled cheese"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="stylesheet" href="style.css" />
     <link rel="preload" href="assets/sprites.png" as="image" />
     <script type="module" src="js/main.js"></script>
@@ -24,11 +42,101 @@
         ticket money, and make doors. This is one free night of it.
       </p>
       <section id="game" aria-label="Play one night of Two for Five">
+        <p id="wait">
+          Two for Five is an 8-bit iPhone game.
+          <a href="https://apps.apple.com/us/app/two-for-five/id6819494495"
+            >Get it on the App Store</a
+          >
+        </p>
         <div id="stage">
           <canvas width="195" height="332" aria-hidden="true"></canvas>
           <div id="controls"></div>
         </div>
       </section>
+      <section id="more">
+        <h2 data-pixels>The rest of the tour</h2>
+        <p>
+          In the full game you follow the band all summer in an old white van,
+          paying your way one grilled cheese at a time. Sell enough for the
+          ticket and the gas, and keep the van alive to the next city.
+        </p>
+        <div class="shots">
+          <figure>
+            <img
+              src="images/drive.png"
+              width="1311"
+              height="603"
+              loading="lazy"
+              alt="The van at night, choosing whether to stay or drive on"
+            />
+            <figcaption>
+              Stay the night, or drive through and get in early but tired.
+            </figcaption>
+          </figure>
+          <figure>
+            <img
+              src="images/tour.png"
+              width="1311"
+              height="603"
+              loading="lazy"
+              alt="A tour poster with a map of the route"
+            />
+            <figcaption>
+              Three tours, from 8 shows to 26. Two of them take a new route
+              every time.
+            </figcaption>
+          </figure>
+          <figure>
+            <img
+              src="images/sight.png"
+              width="1311"
+              height="603"
+              loading="lazy"
+              alt="The van stopped at a giant roadside lobster"
+            />
+            <figcaption>
+              24 overlooks and roadside attractions to stop for.
+            </figcaption>
+          </figure>
+          <figure>
+            <img
+              src="images/laminate.png"
+              width="1311"
+              height="603"
+              loading="lazy"
+              alt="A tour laminate listing the shows made and cities played"
+            />
+            <figcaption>
+              40 ticket stubs to earn, and a laminate for every tour.
+            </figcaption>
+          </figure>
+        </div>
+        <p>
+          The band plays a different setlist every night from 150 original
+          songs, and you're chasing the one you've never heard.
+        </p>
+        <a
+          class="buy"
+          href="https://apps.apple.com/us/app/two-for-five/id6819494495"
+          >Get the game, $4.99</a
+        >
+        <p class="small">
+          For iPhone, iOS 17 or later. $4.99, once. No ads, no in-app purchases,
+          no accounts, no data collected.
+        </p>
+      </section>
     </main>
+    <footer>
+      <p>
+        Two for Five is an independent game. It isn't affiliated with any band,
+        tour or venue, and every song in it is original.
+      </p>
+      <p>
+        <a href="https://aramistudios.com/">Arami Studios</a>
+        <a href="mailto:support@aramistudios.com">Support</a>
+        <a href="https://aramistudios.com/privacy/">Privacy</a>
+      </p>
+      <p>© 2026 Arami Studios LLC</p>
+    </footer>
   </body>
 </html>
