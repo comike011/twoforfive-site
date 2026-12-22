@@ -1,6 +1,6 @@
 {
   "_note": "The demo's own numbers. Everything else (cooking times, prices, moods) is the app's, in assets/game.json. tools/bot.js checks the tickets and crowds here.",
-  "appStore": "https://apps.apple.com/",
+  "appStore": "https://apps.apple.com/us/app/two-for-five/id6819494495",
   "price": "$4.99",
   "sellSec": 90,
   "lastOrdersSec": 12,

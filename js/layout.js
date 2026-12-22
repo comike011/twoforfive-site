@@ -79,7 +79,8 @@ function placeUpright(w, h) {
     oy: 0,
     hud: { x: 0, y: 0, w },
     clock: { x: Math.floor(w / 2), y: 21, scale: 2 },
-    lot: { x: -64, y: seatBottom - 94 },
+    // The pavilion, 205 pixels into the picture, in the middle.
+    lot: { x: Math.floor(w / 2) - 205, y: seatBottom - 94 },
     trash: { x: w - 28, y: bottom + Math.floor((Math.min(gear, 60) - 22) / 2) },
     trashZone: { x: Math.floor(w * 0.62), y: bottom - 3, w: w, h: 400 },
     tank: { x: Math.floor(w / 2) - 10, y: bottom + 5 },

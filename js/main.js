@@ -369,7 +369,7 @@ const paint = {
     if (upright) {
       const floor = h < 310 ? 172 : 184;
       pen.stage(layout, mid - 87, floor, state.sec, still.matches);
-      pen.text("SEATTLE, WA", mid, floor - 168, "UI_BRIGHT", {
+      pen.text("TONIGHT'S SHOW", mid, floor - 168, "UI_BRIGHT", {
         align: "center",
       });
       const y = floor - 20;
@@ -385,7 +385,7 @@ const paint = {
         );
     } else {
       pen.stage(layout, ox, oy + 180, state.sec, still.matches);
-      pen.text("SEATTLE, WA", ox + 8, oy + 6, "UI_BRIGHT");
+      pen.text("TONIGHT'S SHOW", ox + 8, oy + 6, "UI_BRIGHT");
       pen.setlist(sets, shown, ox + 184, oy + 20, 132);
       pen.headline("YOU MADE DOORS!", ox + 92, oy + 151, 184);
       if (blink)
@@ -422,7 +422,7 @@ const paint = {
     ];
     const top = upright ? 22 : oy + 14;
     pen.headline("1 SHOW DOWN", mid, top, w - 8);
-    pen.text("7 TO GO TO LOS ANGELES", mid, top + 22, "W", {
+    pen.text("KEEP THE TOUR GOING", mid, top + 22, "W", {
       font: "big",
       align: "center",
     });
@@ -436,7 +436,7 @@ const paint = {
       pen.box(x - 1, roomTop - 1, across + 2, tall + 2, "UI_EDGE");
       pen.ctx.drawImage(
         art.lots.gold,
-        66,
+        205 - Math.round(across / 2),
         tall < 60 ? 44 : 100 - tall,
         across,
         tall,
