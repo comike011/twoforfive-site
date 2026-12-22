@@ -104,6 +104,21 @@ canvas {
   outline-offset: 2px;
 }
 
+/* The way out of the lot by keyboard: only there while it has the focus. */
+#controls > .back:not(:focus-visible) {
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+
+#controls > .back:focus-visible {
+  top: 4px;
+  left: 4px;
+  padding: 8px 12px;
+  background: #0d0b14;
+  color: #f4f4f0;
+}
+
 .unseen {
   position: absolute;
   width: 1px;

@@ -3,11 +3,13 @@ import { Hands } from "./hands.js";
 import { makeLayout } from "./layout.js";
 import { Night, TICK } from "./rules/night.js";
 import { Rng } from "./rules/rng.js";
+import { locked, spoken } from "./screens.js";
 import { Sound } from "./sound.js";
 
 const box = document.getElementById("game");
 const canvas = box.querySelector("canvas");
 const controls = document.getElementById("controls");
+const status = document.getElementById("status");
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 
 const [art, demo] = await Promise.all([
@@ -46,6 +48,8 @@ const state = {
   learned: { hold: false, flip: false, serve: false },
 };
 let layout;
+/** The screen the controls were last built for. */
+let shownOn = null;
 
 // Screens
 
@@ -63,6 +67,7 @@ function go(screen) {
   else if (screen === "show") sound.music("song");
   else if (screen === "miss") sound.music("song", { far: true });
   else if (screen === "title") sound.music(null);
+  status.textContent = spoken(screen, state.night);
   putControls();
 }
 
@@ -115,6 +120,11 @@ function moreSpot() {
 }
 
 function putControls() {
+  // The controls are rebuilt, so someone using a keyboard stays on the one they
+  // were on, or moves to the new screen's first.
+  const focused = document.activeElement;
+  const held = [...controls.children].indexOf(focused);
+  const byKeyboard = held >= 0 && focused.matches(":focus-visible");
   const css = layout.scale / devicePixelRatio;
   const place = (el, { x, y, w, h }) => {
     el.style.left = `${x * css}px`;
@@ -137,6 +147,13 @@ function putControls() {
       return place(el, b);
     }),
   );
+  if (state.screen === "lot") {
+    const el = document.createElement("button");
+    el.textContent = "Back to the start";
+    el.className = "back";
+    el.addEventListener("click", () => go("title"));
+    controls.append(el);
+  }
   const more = moreSpot();
   if (more) {
     const el = document.createElement("a");
@@ -149,7 +166,7 @@ function putControls() {
     el.textContent = "Go on";
     el.addEventListener("click", () => {
       sound.unlock();
-      if (state.sec > 0.8) go("end");
+      go("end");
     });
     controls.append(place(el, { x: 0, y: 0, w: layout.w, h: layout.h }));
   }
@@ -161,7 +178,21 @@ function putControls() {
     putControls();
   });
   controls.append(place(el, soundSpot(6)));
+  const to = controls.children[shownOn === state.screen ? held : 0];
+  shownOn = state.screen;
+  if (byKeyboard) to?.focus({ preventScroll: true });
 }
+
+// A tap meant for the griddle mustn't land on a button that just appeared.
+controls.addEventListener(
+  "click",
+  (e) => {
+    if (!locked(state.screen, state.sec)) return;
+    e.preventDefault();
+    e.stopPropagation();
+  },
+  { capture: true },
+);
 
 function soundSpot(room = 0) {
   const { hud } = layout;
