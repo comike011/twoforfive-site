@@ -1,0 +1,77 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: #0d0b14;
+  color: #f4f4f0;
+}
+
+/* While the lot is open, a thumb on the griddle never scrolls the page. */
+body.playing {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+#game {
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+}
+
+#stage {
+  position: relative;
+  width: var(--stage, 100%);
+  height: 100%;
+  overflow: hidden;
+  visibility: hidden;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#game.ready #stage {
+  visibility: visible;
+}
+
+canvas {
+  display: block;
+  image-rendering: pixelated;
+}
+
+#game[data-screen="lot"] canvas {
+  touch-action: none;
+}
+
+/* The buttons are drawn on the canvas; these sit over them to be pressed. */
+#controls > * {
+  position: absolute;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: transparent;
+  font-size: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+#controls > :focus-visible {
+  outline: 3px solid #ffecaa;
+  outline-offset: 2px;
+}
+
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

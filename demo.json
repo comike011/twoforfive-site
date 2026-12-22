@@ -1,0 +1,31 @@
+{
+  "_note": "The demo's own numbers. Everything else (cooking times, prices, moods) is the app's, in assets/game.json. tools/bot.js checks the tickets and crowds here.",
+  "appStore": "https://apps.apple.com/",
+  "price": "$4.99",
+  "sellSec": 90,
+  "lastOrdersSec": 12,
+  "phone": {
+    "slots": 6,
+    "seats": 4,
+    "ticket": 30,
+    "crowd": {
+      "perMin": [9, 16],
+      "pairShare": [0, 0.35],
+      "patienceSec": 48,
+      "taperSec": 35,
+      "lastCallSec": 18
+    }
+  },
+  "computer": {
+    "slots": 8,
+    "seats": 6,
+    "ticket": 40,
+    "crowd": {
+      "perMin": [11, 20],
+      "pairShare": [0, 0.4],
+      "patienceSec": 48,
+      "taperSec": 35,
+      "lastCallSec": 18
+    }
+  }
+}
